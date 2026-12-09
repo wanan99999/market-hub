@@ -1,6 +1,6 @@
 // 只缓存本应用外壳（离线也能打开）；五个网站的数据始终走网络，保证最新
-var CACHE = 'hub-v8';
-var SHELL = ['./', 'index.html', 'app.css?v=4', 'app.js?v=8', 'manifest.webmanifest', 'icons/icon-192.png'];
+var CACHE = 'hub-v9';
+var SHELL = ['./', 'index.html', 'app.css?v=5', 'app.js?v=8', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));

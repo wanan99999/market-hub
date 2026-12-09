@@ -98,3 +98,9 @@ ul.pts li{margin:3px 0;font-size:14px}
 .nh .c{font-variant-numeric:tabular-nums;color:var(--sub);font-size:13px}
 .nh em{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;min-width:54px;text-align:right}
 .chips .muted{background:none;padding-left:0}
+
+/* 概览页：跳到另一个看板 */
+.top-act{display:flex;align-items:center;gap:8px;flex:none}
+.jump-btn{display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 8px 0 13px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.5px;white-space:nowrap}
+.jump-btn:active{background:rgba(255,255,255,.24)}
+.jump-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
