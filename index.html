@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>市场看板</title>
-<meta name="description" content="策略信号、收盘复盘、创新高热点、财经要闻、风险预警、量化策略库六站合一">
+<meta name="description" content="策略信号、收盘复盘、创新高热点、财经要闻、风险预警五站合一">
 <meta name="theme-color" content="#0f2348">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -23,7 +23,7 @@
     <header class="hub-top">
       <div>
         <h1>市场看板</h1>
-        <p id="checked">正在读取六个网站的最新数据…</p>
+        <p id="checked">正在读取五个网站的最新数据…</p>
       </div>
       <button class="icon-btn" id="refresh" aria-label="刷新数据">
         <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
@@ -50,11 +50,7 @@
         <div class="card-h"><span class="tag t-news">财经要闻</span><span class="when"></span></div>
         <div class="card-b skeleton"></div>
       </article>
-      <article class="card" data-go="quant" id="c-quant">
-        <div class="card-h"><span class="tag t-quant">量化策略库</span><span class="when"></span></div>
-        <div class="card-b skeleton"></div>
-      </article>
-      <p class="foot">内容直接来自六个网站，网站更新后这里自动显示最新一期。<br><a href="#" id="install-tip">添加到手机主屏幕</a></p>
+      <p class="foot">内容直接来自五个网站，网站更新后这里自动显示最新一期。<br><a href="#" id="install-tip">添加到手机主屏幕</a></p>
     </div>
   </section>
   <section class="view site" id="v-signal"></section>
@@ -62,7 +58,6 @@
   <section class="view site" id="v-newhigh"></section>
   <section class="view site" id="v-news"></section>
   <section class="view site" id="v-alert"></section>
-  <section class="view site" id="v-quant"></section>
 </main>
 
 <nav class="tabbar" id="tabbar">
@@ -72,7 +67,6 @@
   <button data-tab="newhigh"><svg viewBox="0 0 24 24"><path d="M3 20l6-9 4 5 3-4 5 8zM16 3v8M16 3h4l-1.2 1.5L20 6h-4"/></svg><span>新高</span></button>
   <button data-tab="news"><svg viewBox="0 0 24 24"><path d="M5 4h11v16H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM16 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-4 0M8 8h5M8 12h5M8 16h3"/></svg><span>要闻</span></button>
   <button data-tab="alert"><svg viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19zM12 10v4M12 17.5v.5"/></svg><span>预警</span><i class="dot" id="alert-dot"></i></button>
-  <button data-tab="quant"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M17 15l2 2 3-4"/></svg><span>策略</span></button>
 </nav>
 </div>
 
@@ -85,6 +79,6 @@
     <button id="sheet-close">知道了</button>
   </div>
 </div>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

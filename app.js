@@ -6,8 +6,7 @@
     review: BASE + 'market-review/index.html',
     newhigh: BASE + 'ashare-newhigh/index.html',
     news: BASE + 'finance-news-daily/index.html',
-    alert: BASE + 'astock-daily-alert/',
-    quant: BASE + 'quant-strategies/index.html'
+    alert: BASE + 'astock-daily-alert/'
   };
   var STALE_MS = 10 * 60 * 1000;      // 切回标签时，超过 10 分钟未刷新就重新加载网页
   var frames = {};                    // tab -> {el, loadedAt, ver}
@@ -59,7 +58,7 @@
     setCard(tab, '', '<p class="err">暂时没连上网站，点刷新按钮重试；也可以直接点这里打开网页。</p>');
   }
 
-  /* ---------- 六个数据源 ---------- */
+  /* ---------- 五个数据源 ---------- */
   // 策略信号：和 signal-monitor 同一个域名，直接读它存在浏览器里的「看哪些策略 / 从哪天开始跟」
   function loadSignal() {
     var root = BASE + 'signal-monitor/data/';
@@ -166,32 +165,13 @@
     }).catch(function () { failCard('news'); });
   }
 
-  // 策略库：读它发布的 strategies.json（不再解析网页 HTML）+ 信号监控发布的「我的组合」清单
-  function loadQuant() {
-    return Promise.all([
-      getJSON(BASE + 'quant-strategies/strategies.json'),
-      getJSON(BASE + 'signal-monitor/data/combos/list.json').catch(function () { return []; })
-    ]).then(function (r) {
-      var all = r[0].strategies || [], mine = Array.isArray(r[1]) ? r[1] : [];
-      var groups = (r[0].cats || []).map(function (c) {
-        return c.name + ' ' + all.filter(function (s) { return s.cat === c.id; }).length;
-      }).concat(['我的组合策略 ' + mine.length]);
-      var names = all.map(function (s) { return s.title; });
-      var h = '<p class="title">共 ' + all.length + ' 个策略' + (mine.length ? ' + ' + mine.length + ' 个自建组合' : '') + '</p>' +
-        '<p class="muted" style="margin:0">' + groups.map(esc).join(' · ') + '</p>' +
-        '<div class="chips">' + names.slice(0, 6).map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') +
-        (names.length > 6 ? '<span>…</span>' : '') + '</div>';
-      setCard('quant', '', h, all.map(function (s) { return s.slug + s.ret; }).join('|') + '|' + mine.map(function (c) { return c.id + c.updated_at; }).join('|'));
-    }).catch(function () { failCard('quant'); });
-  }
-
   function refreshAll() {
     var btn = $('refresh');
     btn.classList.add('spin');
-    return Promise.all([loadSignal(), loadAlert(), loadReview(), loadNewhigh(), loadNews(), loadQuant()]).then(function () {
+    return Promise.all([loadSignal(), loadAlert(), loadReview(), loadNewhigh(), loadNews()]).then(function () {
       btn.classList.remove('spin');
       var n = new Date();
-      $('checked').textContent = '已同步六个网站 · ' + n.getHours() + ':' + String(n.getMinutes()).padStart(2, '0');
+      $('checked').textContent = '已同步五个网站 · ' + n.getHours() + ':' + String(n.getMinutes()).padStart(2, '0');
       store('lastCheck', String(Date.now()));
     });
   }
@@ -247,7 +227,7 @@
   function show(tab) {
     var sub = '';
     if (/^signal\//.test(tab)) { sub = tab.slice(7); tab = 'signal'; }     // signal/策略id：直接打开该策略
-    if (!/^(home|signal|review|newhigh|news|alert|quant)$/.test(tab)) tab = 'home';
+    if (!/^(home|signal|review|newhigh|news|alert)$/.test(tab)) tab = 'home';
     document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('active', v.id === 'v-' + tab); });
     document.querySelectorAll('#tabbar button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
     current = tab;
