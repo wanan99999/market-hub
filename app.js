@@ -72,14 +72,14 @@
         var sd = s.starts[starts[s.id]] ? starts[s.id] : s.default_start, x = s.starts[sd] || [];
         var nb = x[1] || 0, ns = x[2] || 0;
         if (nb + ns) act++;
-        return '<div class="sg" data-sid="' + esc(s.id) + '"><span class="n">' + esc(s.title) + '<small>' + esc(md(sd)) + '起跟 · 持有 ' + (x[3] || 0) +
-          ' 只 · ' + (x[4] ? '今天调仓日' : '下次调仓 ' + esc(md(x[5]))) + '</small></span>' +
-          '<span class="bs' + (nb ? ' b-on' : '') + '">买入 ' + nb + '</span><span class="bs' + (ns ? ' s-on' : '') + '">卖出 ' + ns + '</span></div>';
+        var r = nb + ns ? (nb ? '<span class="op buy">买 ' + nb + '</span>' : '') + (ns ? '<span class="op sell">卖 ' + ns + '</span>' : '') : '<span class="op none">无操作</span>';
+        return '<div class="sg" data-sid="' + esc(s.id) + '"><span class="n">' + esc(s.title) + '<small>持有 ' + (x[3] || 0) +
+          ' 只 · ' + (x[4] ? '<b class="today">今天调仓</b>' : '下次调仓 ' + esc(md(x[5]))) + '</small></span>' + r + '</div>';
       }).join('');
-      var mode = j.mode === 'intraday' ? '盘中提示' : '收盘复核';
-      var h = '<p class="title">' + (list.length ? (act ? act + ' 个策略今天要操作' : '今天都不用操作') : '还没选择策略') + '</p>' + rows;
+      var mode = j.mode === 'intraday' ? '盘中' : '收盘复核';
+      var h = '<p class="lead">' + (list.length ? (act ? '<b class="hot">' + act + ' 个策略</b>今天要操作' : '今天都不用操作') : '还没选择策略') + '</p>' + rows;
       $('signal-dot').classList.toggle('show', act > 0 && j.date === new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10));
-      setCard('signal', md(j.date) + ' ' + mode + ' · ' + j.quote_time, h, j.updated);
+      setCard('signal', md(j.date) + ' ' + mode + ' ' + j.quote_time, h, j.updated);
     }).catch(function () { failCard('signal'); });
   }
 
@@ -91,22 +91,18 @@
       getJSON(root + 'star/signals.json').catch(function () { return null; })
     ]).then(function (r) {
       var m = r[0], L = m.latest || {};
-      var bt = L.bottoming === 'robust' ? ['p-on', '触发'] : L.bottoming === 'watching' ? ['p-watch', '观察窗口'] : ['p-off', '无信号'];
-      var anyOn = !!L.crash || L.bottoming === 'robust';
-      var h = '<div class="row3" style="grid-template-columns:1fr"><div class="idx"><b>上证指数 ' + esc(md(L.date)) + '</b><span>' +
-        esc(L.idx_close) + '</span>' + pct(L.idx_ret) + '</div></div>';
-      h += '<div class="sig"><span class="n">主站 · 大跌预警</span><span class="pill ' + (L.crash ? 'p-on">触发' : 'p-off">未触发') + '</span></div>';
-      h += '<div class="sig"><span class="n">主站 · 筑底提醒</span><span class="pill ' + bt[0] + '">' + bt[1] + '</span></div>';
+      function st(on, watch) { return on ? '<i class="st on">触发</i>' : watch ? '<i class="st watch">观察</i>' : '<i class="st off">未触发</i>'; }
+      var rows = [['上证（主站）', !!L.crash, false, L.bottoming === 'robust', L.bottoming === 'watching']];
       [[r[1], '创业板'], [r[2], '科创板']].forEach(function (p) {
-        if (!p[0] || !p[0].latest) return;
-        var b = p[0].latest;
-        if (b.crash || b.bottoming) anyOn = true;
-        h += '<div class="sig"><span class="n">' + p[1] + ' · 大跌 / 筑底</span>' +
-          '<span class="pill ' + (b.crash ? 'p-on">大跌触发' : 'p-off">大跌无') + '</span>' +
-          '<span class="pill ' + (b.bottoming ? 'p-on">筑底触发' : 'p-off">筑底无') + '</span></div>';
+        if (p[0] && p[0].latest) rows.push([p[1], !!p[0].latest.crash, false, !!p[0].latest.bottoming, false]);
       });
-      $('alert-dot').classList.toggle('show', anyOn);
-      setCard('alert', '更新于 ' + (m.updated || ''), h, m.updated);
+      var on = rows.filter(function (x) { return x[1] || x[3]; }).length;
+      var h = '<p class="lead">' + (on ? '<b class="hot">' + on + ' 个板块有信号</b>' : '大跌预警、筑底提醒都没有触发') + '</p>';
+      h += '<div class="grid-al"><span></span><span class="gh">大跌预警</span><span class="gh">筑底提醒</span>' + rows.map(function (x) {
+        return '<span class="gn">' + x[0] + '</span>' + st(x[1], x[2]) + st(x[3], x[4]);
+      }).join('') + '</div>';
+      $('alert-dot').classList.toggle('show', on > 0);
+      setCard('alert', (m.updated || '').slice(5).replace('-', '/') + ' 更新', h, m.updated);
     }).catch(function () { failCard('alert'); });
   }
 
@@ -115,37 +111,37 @@
     return getJSON(root + 'days.json').then(function (days) {
       var last = days[days.length - 1];
       return getJSON(root + 'data/' + last.date + '.json').then(function (d) {
-        var h = '<p class="title">' + esc(d.title || last.title) + '</p>';
-        if (d.headline) h += '<p class="muted" style="margin:0">' + esc(d.headline) + '</p>';
-        h += '<div class="row3">' + (d.indices || []).slice(0, 3).map(function (x) {
-          return '<div class="idx"><b>' + esc(x.name) + '</b><span>' + esc(x.close) + '</span><br>' + pct(x.chg) + '</div>';
-        }).join('') + '</div>';
-        var bits = [];
-        if (d.breadth && d.breadth.up != null) bits.push('上涨 <span class="up">' + Math.round(d.breadth.up) + '</span> / 下跌 <span class="down">' + Math.round(d.breadth.down) + '</span>');
-        if (d.turnover) bits.push('成交额 ' + (d.turnover / 10000).toFixed(2) + ' 万亿' + (d.volume ? '（' + esc(d.volume) + '）' : ''));
-        if (bits.length) h += '<p class="muted" style="margin:4px 0 0">' + bits.join(' · ') + '</p>';
-        if (d.top && d.top.length) h += '<div class="chips">' + d.top.slice(0, 3).map(function (x) {
-          return '<span>' + esc(x.name) + ' ' + pct(x.chg) + '</span>';
-        }).join('') + '</div>';
+        var ix = d.indices || [], a = ix[0] || {};
+        // 顶部行情条：上证大字 + 另外两个指数 + 涨跌家数比例条
+        var m = '<div class="mk-main"><span class="mk-n">' + esc(a.name || '') + ' · ' + esc(md(last.date)) + '</span><span class="mk-v">' + esc(a.close) + '</span>' + pct(a.chg) + '</div>' +
+          '<div class="mk-sub">' + ix.slice(1, 3).map(function (x) { return '<span><b>' + esc(x.name) + '</b>' + esc(x.close) + ' ' + pct(x.chg) + '</span>'; }).join('') + '</div>';
+        if (d.breadth && d.breadth.up != null) {
+          var u = Math.round(d.breadth.up), dn = Math.round(d.breadth.down), w = u / (u + dn) * 100;
+          m += '<div class="mk-br"><div class="bar"><i class="u" style="width:' + w.toFixed(1) + '%"></i><i class="d"></i></div>' +
+            '<div class="lbl"><span>涨 ' + u + '</span><span>' + (d.turnover ? '成交 ' + (d.turnover / 10000).toFixed(2) + ' 万亿' + (d.volume ? ' · ' + esc(d.volume) : '') : '') + '</span><span>跌 ' + dn + '</span></div></div>';
+        }
+        $('mkt').innerHTML = m;
+        var h = '<p class="lead">' + esc(d.headline || d.title || last.title) + '</p>';
+        if (d.top && d.top.length) h += '<div class="kv"><span class="k">领涨</span><span class="v">' + d.top.slice(0, 3).map(function (x) {
+          return '<span class="it">' + esc(x.name) + ' ' + pct(x.chg) + '</span>';
+        }).join('') + '</span></div>';
         setCard('review', md(last.date), h, last.date);
       });
-    }).catch(function () { failCard('review'); });
+    }).catch(function () { failCard('review'); $('mkt').innerHTML = ''; });
   }
 
-  // 创新高热点：读网站输出的最新一天摘要 latest.json（默认看历史新高）
   function loadNewhigh() {
     return getJSON(BASE + 'ashare-newhigh/data/latest.json').then(function (j) {
       var top = (j.top && j.top.h) || [];
-      var h = '<p class="title">历史新高 ' + j.nh + ' 只' + (top.length ? '，' + esc(top[0][0]) + '领跑' : '') + '</p>';
-      h += '<p class="muted" style="margin:0">250日新高 ' + j.nh250 + ' 只 · 涨停 ' + j.lu + ' 家 · 上涨 <span class="up">' + j.up + '</span> / 下跌 <span class="down">' + j.down + '</span></p>';
+      var h = '<div class="stats"><span><b>' + j.nh + '</b>历史新高</span><span><b>' + j.nh250 + '</b>250日新高</span><span><b>' + j.lu + '</b>涨停</span></div>';
       if (top.length) h += '<div class="nh-list">' + top.slice(0, 3).map(function (t, i) {
         return '<div class="nh"><span class="r">' + (i + 1) + '</span><span class="n">' + esc(t[0]) +
           (t[4] ? '<small class="nw">新进榜</small>' : t[3] > 1 ? '<small>连续 ' + t[3] + ' 天</small>' : '') +
           '</span><span class="c">' + t[1] + ' 只</span>' + pct(t[2]) + '</div>';
       }).join('') + '</div>';
-      if (j.gain && j.gain.length) h += '<div class="chips"><span class="muted">涨幅前列</span>' + j.gain.slice(0, 3).map(function (x) {
-        return '<span>' + esc(x[0]) + ' ' + pct(x[1]) + '</span>';
-      }).join('') + '</div>';
+      if (j.gain && j.gain.length) h += '<div class="kv"><span class="k">涨幅前列</span><span class="v">' + j.gain.slice(0, 3).map(function (x) {
+        return '<span class="it">' + esc(x[0]) + ' ' + pct(x[1]) + '</span>';
+      }).join('') + '</span></div>';
       setCard('newhigh', md(j.date), h, j.date);
     }).catch(function () { failCard('newhigh'); });
   }
@@ -159,8 +155,7 @@
           var t = Array.isArray(c) ? c[0] : (c.title || c);
           return '<li>' + esc(String(t).replace(/[：:]\s*$/, '')) + '</li>';
         }).join('');
-        var h = '<p class="title">' + esc(d.title) + '</p><ul class="pts">' + pts + '</ul>';
-        setCard('news', md(last.date), h, last.date);
+        setCard('news', md(last.date), '<ol class="pts">' + pts + '</ol>', last.date);
       });
     }).catch(function () { failCard('news'); });
   }

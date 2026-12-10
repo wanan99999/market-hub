@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=5">
+<link rel="stylesheet" href="app.css?v=6">
 </head>
 <body>
 <div id="app">
@@ -21,6 +21,7 @@
 <main id="views">
   <section class="view active" id="v-home">
     <header class="hub-top">
+     <div class="top-row">
       <div>
         <h1>市场看板</h1>
         <p id="checked">正在读取五个网站的最新数据…</p>
@@ -31,26 +32,28 @@
         <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
       </button>
       </div>
+     </div>
+     <div class="mkt" id="mkt"><div class="mkt-sk"></div></div>
     </header>
     <div class="cards" id="cards">
       <article class="card" data-go="signal" id="c-signal">
-        <div class="card-h"><span class="tag t-signal">策略信号</span><span class="when"></span></div>
+        <div class="card-h"><h2 class="ch"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>策略信号</h2><span class="when"></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
         <div class="card-b skeleton"></div>
       </article>
       <article class="card" data-go="alert" id="c-alert">
-        <div class="card-h"><span class="tag t-alert">风险预警</span><span class="when"></span></div>
+        <div class="card-h"><h2 class="ch"><svg viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19zM12 10v4M12 17.5v.5"/></svg>风险预警</h2><span class="when"></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
         <div class="card-b skeleton"></div>
       </article>
       <article class="card" data-go="review" id="c-review">
-        <div class="card-h"><span class="tag t-review">收盘复盘</span><span class="when"></span></div>
+        <div class="card-h"><h2 class="ch"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>收盘复盘</h2><span class="when"></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
         <div class="card-b skeleton"></div>
       </article>
       <article class="card" data-go="newhigh" id="c-newhigh">
-        <div class="card-h"><span class="tag t-newhigh">创新高热点</span><span class="when"></span></div>
+        <div class="card-h"><h2 class="ch"><svg viewBox="0 0 24 24"><path d="M3 20l6-9 4 5 3-4 5 8zM16 3v8M16 3h4l-1.2 1.5L20 6h-4"/></svg>创新高热点</h2><span class="when"></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
         <div class="card-b skeleton"></div>
       </article>
       <article class="card" data-go="news" id="c-news">
-        <div class="card-h"><span class="tag t-news">财经要闻</span><span class="when"></span></div>
+        <div class="card-h"><h2 class="ch"><svg viewBox="0 0 24 24"><path d="M5 4h11v16H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM16 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-4 0M8 8h5M8 12h5M8 16h3"/></svg>财经要闻</h2><span class="when"></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
         <div class="card-b skeleton"></div>
       </article>
       <p class="foot">内容直接来自五个网站，网站更新后这里自动显示最新一期。<br><a href="#" id="install-tip">添加到手机主屏幕</a></p>
@@ -82,6 +85,6 @@
     <button id="sheet-close">知道了</button>
   </div>
 </div>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

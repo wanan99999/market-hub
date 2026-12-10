@@ -104,3 +104,88 @@ ul.pts li{margin:3px 0;font-size:14px}
 .jump-btn{display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 8px 0 13px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.5px;white-space:nowrap}
 .jump-btn:active{background:rgba(255,255,255,.24)}
 .jump-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== 美化预览（叠加在 app.css 之上） ===== */
+:root{--line:#e8ecf2;--card-sh:0 1px 2px rgba(15,35,72,.06),0 6px 16px -6px rgba(15,35,72,.10)}
+@media (prefers-color-scheme:dark){:root{--line:#223047;--card-sh:0 1px 2px rgba(0,0,0,.3)}}
+::selection{background:rgba(42,120,214,.22)}
+
+/* 顶部：标题行 + 行情条 */
+.hub-top{display:block;padding:calc(16px + var(--safe-t)) 16px 40px;background:var(--navy)}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start}
+.hub-top h1{font-size:20px;letter-spacing:.5px}
+.hub-top p{font-size:12px;opacity:.6}
+.mkt{margin-top:16px;min-height:96px}
+.mkt-sk{height:96px;border-radius:12px;background:rgba(255,255,255,.06)}
+.mk-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mk-n{width:100%;font-size:12px;opacity:.65}
+.mk-v{font-size:34px;font-weight:650;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.15}
+.mk-main em{font-style:normal;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.hub-top .up{color:#ff8a80}.hub-top .down{color:#5fd39b}
+.mk-sub{display:flex;gap:18px;margin-top:4px;font-size:13px;font-variant-numeric:tabular-nums}
+.mk-sub b{font-weight:400;opacity:.65;margin-right:6px}
+.mk-sub em{font-style:normal}
+.mk-br{margin-top:12px}
+.mk-br .bar{display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden}
+.mk-br .bar i{display:block;height:100%}
+.mk-br .bar .u{background:#ff6b5e;border-radius:3px 0 0 3px}
+.mk-br .bar .d{flex:1;background:#3fbf86;border-radius:0 3px 3px 0}
+.mk-br .lbl{display:flex;justify-content:space-between;font-size:11.5px;margin-top:5px;opacity:.75;font-variant-numeric:tabular-nums}
+
+/* 卡片 */
+.cards{margin-top:-24px;gap:10px}
+.card{border:0;border-radius:16px;padding:14px 16px 12px;box-shadow:var(--card-sh);transition:transform .15s ease-out}
+@media (prefers-color-scheme:dark){.card{border:1px solid var(--line)}}
+.card-h{gap:8px;margin-bottom:10px}
+.ch{flex:1;display:flex;align-items:center;gap:7px;margin:0;font-size:15px;font-weight:650}
+.ch svg{width:18px;height:18px;fill:none;stroke:var(--navy2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme:dark){.ch svg{stroke:#8fb0ea}}
+.when{font-variant-numeric:tabular-nums}
+.chev{width:16px;height:16px;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.5;margin-right:-4px}
+.lead{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.45}
+.lead .hot{color:var(--up)}
+
+/* 策略信号行 */
+.sg{border-top:1px solid var(--line);padding:9px 0;gap:6px}
+.sg .n{font-size:14px}
+.sg .n small{margin-top:1px}
+.sg .today{color:var(--up);font-weight:600}
+.op{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.op.none{color:var(--sub);font-weight:400;padding-right:0}
+.op.buy{background:rgba(217,48,44,.1);color:var(--up)}
+.op.sell{background:rgba(22,155,98,.1);color:var(--down)}
+
+/* 风险预警：3×2 状态表 */
+.grid-al{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 1fr;row-gap:0;font-size:13.5px;margin-top:4px}
+.grid-al>*{padding:8px 0;border-top:1px solid var(--line);display:flex;align-items:center}
+.grid-al .gh{border-top:0;padding:0 0 6px;font-size:12px;color:var(--sub)}
+.grid-al>span:first-child{border-top:0;padding:0}
+.st{font-style:normal;font-size:13px;gap:6px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.st.off{color:var(--sub)}.st.off::before{background:#c6ceda}
+.st.on{color:var(--up);font-weight:600}
+.st.watch{color:var(--warn);font-weight:600}
+@media (prefers-color-scheme:dark){.st.off::before{background:#3a4a63}}
+
+/* 复盘 / 新高 / 要闻 */
+.kv{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:13px}
+.kv .k{color:var(--sub);flex:none;font-size:12px}
+.kv .v{min-width:0}
+.kv em{font-style:normal;font-variant-numeric:tabular-nums}
+.kv .sep{display:inline-block;width:1px;height:10px;background:var(--line);margin:0 8px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:2px 0 6px}
+.stats span{font-size:12px;color:var(--sub);display:flex;flex-direction:column}
+.stats span+span{border-left:1px solid var(--line);padding-left:12px}
+.stats b{font-size:22px;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums;line-height:1.25}
+.nh{border-top:1px solid var(--line);padding:8px 0}
+.nh .r{color:var(--navy2);font-weight:650}
+ol.pts{margin:0;padding:0;list-style:none;counter-reset:p}
+ol.pts li{counter-increment:p;display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+ol.pts li:first-child{border-top:0;padding-top:0}
+ol.pts li::before{content:counter(p);color:var(--sub);font-variant-numeric:tabular-nums;font-size:13px;width:10px;flex:none}
+
+.kv .v{display:flex;flex-wrap:wrap;gap:4px 0}
+.kv .it{white-space:nowrap;padding-right:9px;margin-right:9px;border-right:1px solid var(--line);line-height:1.3}
+.kv .it:last-child{border-right:0;margin-right:0;padding-right:0}
+.kv .v{gap:4px 14px}
+.kv .it{border-right:0;padding-right:0;margin-right:0}
